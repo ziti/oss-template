@@ -18,7 +18,7 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Detect .NET project
         id: detect
@@ -30,7 +30,7 @@ jobs:
             echo "::notice::No .sln/.csproj found; skipping .NET build. Replace .github/workflows for your stack."
           fi
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         if: steps.detect.outputs.found == 'true'
         with:
           dotnet-version: "10.0.x"
